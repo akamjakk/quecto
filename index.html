@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenvika: Build. Market. Grow.</title>
+<meta name="description" content="Find local businesses with their phone numbers and locations, and get free marketing tools.">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+:root{--bg:#fff;--sf:#f8fafc;--ink:#0f172a;--mu:#64748b;--ln:#e2e8f0;--field:#f1f5f9;--fln:#cbd5e1;--pr:#2563eb;--prd:#1d4ed8;--prs:#dbeafe;--pri:#1e40af;--on:#fff;--ad:#fff7ed;--adi:#9a3412;--adl:#fed7aa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI",sans-serif}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 10px}h2{font-size:21px;margin:26px 0 10px}h3{margin:0 0 4px;font-size:17px}
+a{color:var(--pr)}:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+.logo{color:var(--pr);font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs a{white-space:nowrap;padding:7px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:15px}
+.tabs a:hover{background:var(--sf)}.tabs [aria-current]{background:var(--prs);color:var(--pri);font-weight:600}
+.sub{background:var(--sf);border-bottom:1px solid var(--ln);padding:8px 16px;position:sticky;top:56px;z-index:4}.sub[hidden]{display:none}
+.sub a{border-radius:8px}.sub [aria-current]{background:var(--pr);color:var(--on)}
+.menubtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1.5px solid var(--fln);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;border-radius:10px;cursor:pointer}
+.menubtn:hover{background:var(--sf)}
+.menu{position:fixed;top:56px;left:0;right:0;bottom:0;background:var(--bg);overflow-y:auto;padding:8px 16px 40px;z-index:8;border-top:1px solid var(--ln)}.menu[hidden]{display:none}
+.mh{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);padding:16px 8px 6px}
+.menu a{display:block;padding:12px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:17px}.menu a:hover{background:var(--sf)}
+.menu a[aria-current]{background:var(--prs);color:var(--pri);font-weight:600}body.noscroll{overflow:hidden}
+@media(max-width:760px){#main,#sub{display:none!important}}
+@media(min-width:761px){.menu{right:auto;bottom:auto;width:320px;max-height:calc(100vh - 56px);border:1px solid var(--ln);border-radius:0 0 14px 0;box-shadow:0 12px 30px rgba(15,23,42,.15)}}
+main{max-width:920px;margin:0 auto;padding:24px 18px 40px;touch-action:pan-y}
+footer{max-width:920px;margin:0 auto;padding:18px;border-top:1px solid var(--ln);text-align:center;color:var(--mu);font-size:14px}
+.lead{font-size:18px;color:var(--mu);max-width:60ch}.mu{color:var(--mu);margin:2px 0}
+.hero{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;border-radius:20px;padding:28px 22px;margin-bottom:16px}
+.hero.photo{position:relative;overflow:hidden;min-height:340px;display:flex;align-items:center;color:#fff;border:0;background:linear-gradient(135deg,#1e3a8a,#2563eb);padding:32px 24px}
+.hero.photo .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 18s infinite}
+.hero.photo .slide:nth-child(2){animation-delay:6s}.hero.photo .slide:nth-child(3){animation-delay:12s}
+.hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.78),rgba(15,23,42,.4))}
+.hero.photo .in{position:relative;z-index:1}.hero.photo h1{color:#fff}.hero.photo .lead{color:#e2e8f0}.hero.photo .btn:not(.alt){background:#fff;color:var(--pri)}
+@keyframes heroFade{0%{opacity:0}8%{opacity:1}33%{opacity:1}41%{opacity:0}100%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:15px;margin:10px 0}.grid .card{margin:0}
+.lnk{text-decoration:none;color:inherit;display:block}.lnk:hover{border-color:var(--pr)}
+.spons{border:1.5px dashed var(--pr);background:var(--sf)}
+.offer{background:var(--ad);color:var(--adi);border:1px solid var(--adl);border-radius:12px;padding:12px 16px;margin:10px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}.row>input,.row>select{flex:1 1 150px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:9px 16px;background:var(--pr);color:var(--on);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--prd)}.btn:disabled{opacity:.6;cursor:wait}
+.btn.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--fln)}.btn.alt:hover{background:var(--sf)}.btn.wa{background:#16a34a;color:#fff}
+.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--prs);color:var(--pri);font-weight:600}
+.pill.ad{background:var(--ad);color:var(--adi);border:1px solid var(--adl)}
+.chip{border:1px solid var(--fln);background:var(--field);border-radius:99px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.chip:hover{border-color:var(--pr)}
+label{font-size:14px;color:var(--mu);display:block;margin-bottom:2px}
+input,select,textarea{width:100%;padding:10px 12px;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--fln);border-radius:9px}
+textarea{min-height:84px;resize:vertical}input::placeholder,textarea::placeholder{color:#94a3b8}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--pr);outline:none;box-shadow:0 0 0 3px var(--prs)}
+input[type=checkbox]{width:auto}.chk{display:flex;gap:8px;align-items:center;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+pre.pre{white-space:pre-wrap;word-break:break-word;background:var(--field);border:1px solid var(--fln);border-radius:9px;padding:10px 12px;font:14px/1.6 system-ui,sans-serif;margin:8px 0}
+ol.pl,ul.pl{padding-left:22px}ol.pl li,ul.pl li{margin:8px 0}.aitext{white-space:pre-wrap;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90%}#toast.on{opacity:1}
+#splash{position:fixed;inset:0;background:#fff;z-index:20;display:flex;align-items:center;justify-content:center;transition:opacity .4s}#splash.out{opacity:0;pointer-events:none}
+.sp{text-align:center}.sp .logo{justify-content:center;font-size:34px;margin-bottom:18px}
+.spin{width:36px;height:36px;border:4px solid var(--prs);border-top-color:var(--pr);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto}.spin.mid{margin:60px auto}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes r{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}@keyframes l{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
+main.r{animation:r .22s ease-out}main.l{animation:l .22s ease-out}
+@media(prefers-reduced-motion:reduce){main.r,main.l,.hero.photo .slide{animation:none}.hero.photo .slide:first-child{opacity:1}}
+/* Brochure designs: layout, colours, fonts and decoration change for every brochure */
+.sheet{--p:#1d4ed8;--a:#f59e0b;--s:#eff6ff;--f:system-ui;--d:none;--ds:auto;font-family:var(--f);background:#fff;color:#0f172a;max-width:794px;margin:16px auto;border:1px solid var(--ln);display:grid;overflow:hidden;line-height:1.5;break-inside:avoid}
+.sheet .bh{grid-area:h;background-color:var(--p);background-image:var(--d);background-size:var(--ds);color:#fff;padding:28px}
+.sheet .bm{grid-area:m;padding:22px 28px}.sheet .bc{grid-area:c;background:var(--s);padding:18px 28px;border-top:4px solid var(--a)}
+.sheet h1{margin:0 0 6px;font-size:34px;line-height:1.1;color:#fff}.sheet .bh p{margin:0;font-size:17px}
+.sheet h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin:16px 0 8px}.sheet h2:first-child{margin-top:0}
+.sheet p{margin:0 0 6px}.sheet ul{margin:0;padding-left:20px}
+.sheet .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sheet .bi{background:var(--s);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}.sheet .bi em{font-style:normal;font-weight:700;color:var(--p)}
+.sheet .bo{border:2px dashed var(--a);border-radius:12px;padding:12px 16px;margin:16px 0;background:#fffbeb;color:#78350f}.sheet .bo b,.sheet .bo span{display:block}
+.lay-a,.lay-c,.lay-d{grid-template-areas:"h" "m" "c"}
+.lay-b{grid-template-columns:34% 66%;grid-template-rows:auto 1fr;grid-template-areas:"h m" "c m"}
+.lay-b .bh{padding:28px 20px}.lay-b h1{font-size:27px}.lay-b .bc{background:var(--p);color:#fff;border-top:1px solid rgba(255,255,255,.35);padding:18px 20px;word-break:break-word}.lay-b .bc h2{color:#fff}
+.lay-c{border:8px double var(--p);text-align:center}.lay-c .bh{background-color:#fff;background-image:none;color:var(--p);border-bottom:3px solid var(--a)}.lay-c h1{color:var(--p);font-size:38px}
+.lay-c .bgrid{text-align:left}.lay-c ul{list-style:none;padding:0}.lay-c .bc{border-top:3px solid var(--a)}
+.lay-d{border-radius:24px}.lay-d .bh{border-radius:0 0 48px 0;padding:36px 28px}.lay-d h1{font-size:42px}
+.lay-d .bi{background:var(--p);color:#fff}.lay-d .bi em{color:#fff}.lay-d ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;list-style:none;padding:0}
+.lay-d li{background:var(--s);border-left:5px solid var(--a);padding:8px 10px;border-radius:8px}
+@media screen and (max-width:560px){.lay-b{grid-template-columns:1fr;grid-template-areas:"h" "m" "c"}}
+@media print{body{background:#fff}.top,.sub,.menu,#toast,#splash,.noprint,footer{display:none!important}main{padding:0!important;max-width:none!important}
+.sheet{border-width:0;border-radius:0;max-width:none;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lay-c{border-width:8px}@page{size:A4;margin:10mm}}
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-label="Loading Zenvika"><div class="sp"><span class="logo">Zenvika</span><div class="spin"></div></div></div>
+<header class="top">
+  <button id="menubtn" class="menubtn" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
+  <a class="logo" href="#home"><img src="favicon.svg" alt="" width="28" height="28"> Zenvika</a>
+  <nav id="main" class="tabs" aria-label="Main"></nav>
+</header>
+<nav id="menu" class="menu" aria-label="Menu" hidden></nav>
+<nav id="sub" class="tabs sub" aria-label="Sections" hidden></nav>
+<main id="view"></main>
+<footer><b>Zenvika</b> &middot; Build. Market. Grow.<br>&copy; <span id="yr"></span> Zenvika. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a> &middot; A product of akorix</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="businesses.js"></script>
+<script>
+"use strict";
+/* ===== Helpers ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = s => String(s ?? "").trim().toLowerCase();
+const today = () => new Date().toISOString().slice(0, 10);
+const money = n => "UGX " + Number(n).toLocaleString("en-US");
+const digits = s => String(s || "").replace(/\D/g, "");
+const telOf = s => "tel:" + String(s || "").replace(/[^\d+]/g, "");
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const val = id => { const e = $("#" + id); return e ? e.value.trim() : ""; };
+const list = (a, f, e) => a.length ? a.map(f).join("") : `<p class="mu">${e}</p>`;
+let tt;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.className = "on"; clearTimeout(tt); tt = setTimeout(() => t.className = "", 2600); }
+
+/* ===== Settings and business data ===== */
+const CW = digits(typeof CONTACT_WHATSAPP === "string" ? CONTACT_WHATSAPP : "");
+const CE = (typeof CONTACT_EMAIL === "string" ? CONTACT_EMAIL : "").trim();
+const AI_URL = (typeof ASSISTANT_URL === "string" ? ASSISTANT_URL : "").trim();
+const reach = (msg, sub) => CW ? `https://wa.me/${CW}?text=${encodeURIComponent(msg)}` : CE ? `mailto:${CE}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(msg)}` : "";
+const BIZ = (typeof BUSINESSES !== "undefined" && Array.isArray(BUSINESSES) ? BUSINESSES : []).filter(b => b && b.id && b.name);
+const byId = id => BIZ.find(b => b.id === id);
+const locText = b => [b.address, b.area, b.city, b.country].filter(Boolean).join(", ");
+const mapLink = b => /^https:\/\//.test(b.map || "") ? b.map : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(locText(b));
+const offerOn = b => !!(b.offer && b.offer.text && (!b.offer.until || b.offer.until >= today()));
+const link = id => location.href.split("#")[0] + "#b/" + id;
+const uniq = k => [...new Set(BIZ.map(b => b[k]).filter(Boolean))].sort();
+const dl = (id, arr) => `<datalist id="${id}">${arr.map(x => `<option value="${esc(x)}">`).join("")}</datalist>`;
+const F = { type: "", country: "", feat: false, areas: [] };   // visitor choices stay in memory only
+const MAIN = [["home", "Home"], ["discover", "Find businesses"], ["list", "List your business"], ["promote", "Get found free"], ["assistant", "Zenvika AI"], ["privacy", "Privacy"]];
+const FLOW = [["home"], ["discover"], ["list"], ["promote"], ["assistant"], ["privacy", "visitors"], ["privacy", "owners"]];
+const opts = a => `<option value="">Choose…</option>` + a.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
+const fld = (id, label, ph, extra = "") => `<div><label for="${id}">${label}</label><input id="${id}" placeholder="${ph}" ${extra}></div>`;
+
+/* ===== Visitor locations ===== */
+const chips = () => F.areas.length ? F.areas.map(a => `<button class="chip" data-act="rmarea" data-a="${esc(a)}" aria-label="Remove ${esc(a)}">${esc(a)} ×</button>`).join("") : '<span class="mu">No locations added yet.</span>';
+const upArea = () => { $("#chips").innerHTML = chips(); res(); };
+const hit = areas => areas.some(a => { const n = norm(a); return n === "everywhere" || F.areas.some(v => { const m = norm(v); return n === m || (m.length > 2 && n.includes(m)) || (n.length > 2 && m.includes(n)); }); });
+
+/* ===== Screens ===== */
+const V = {
+home: () => `<section class="hero photo">
+  <div class="slide" style="background-image:url('images/hero1.jpg')"></div><div class="slide" style="background-image:url('images/hero2.jpg')"></div><div class="slide" style="background-image:url('images/hero3.jpg')"></div>
+  <div class="in"><h1>Build. Market. Grow.</h1><p class="lead">Find local businesses with their phone numbers and locations, and get free marketing tools.</p>
+  <div class="row"><a class="btn" href="#discover">Find businesses</a><a class="btn alt" href="#list">List your business</a></div></div></section>
+  <div class="grid"><div class="card"><h3>Find</h3><p class="mu">Search by type of business and where you are.</p></div>
+  <div class="card"><h3>Contact</h3><p class="mu">Call or message a business in one tap.</p></div>
+  <div class="card"><h3>Grow</h3><p class="mu">Free brochures, plans and advice for owners.</p></div></div>`,
+
+discover: () => `<h1>Find businesses</h1><p class="lead">Tell us what you need and where.</p>
+  <div class="card"><div class="two">
+  <div><label for="ft">Type of business</label><input id="ft" data-f="type" list="types" value="${esc(F.type)}" placeholder="e.g. Bakery, Salon">${dl("types", uniq("type"))}</div>
+  <div><label for="fcn">Country</label><input id="fcn" data-f="country" list="countries" value="${esc(F.country)}" placeholder="e.g. Uganda">${dl("countries", uniq("country"))}</div></div>
+  <label for="area" style="margin-top:12px">Your locations (add as many as you like)</label>
+  <div class="row" style="margin-top:0"><input id="area" placeholder="Type an area or town, e.g. Ntinda"><button class="btn" data-act="addarea">Add</button></div>
+  <div class="row" id="chips">${chips()}</div>
+  <label class="chk" style="margin-top:14px"><input type="checkbox" data-f="feat"${F.feat ? " checked" : ""}> Show sponsored offers that match my business type and locations</label>
+  </div><div id="res"></div>`,
+
+b: id => {
+  const x = byId(id);
+  if (!x) return `<h1>Business not found</h1><p class="mu">This listing may have been removed.</p><a class="btn" href="#discover">Find businesses</a>`;
+  const wa = digits(x.whatsapp), where = locText(x), fix = reach("Hello Zenvika, please update or remove the listing for " + x.name + ".", "Update or remove a listing");
+  return `<section class="hero"><h1>${esc(x.name)}</h1><p class="lead">${esc(x.about)}</p><p><span class="pill">${esc(x.type)}</span></p>
+    ${where ? `<p class="mu">Location: ${esc(where)}</p>` : ""}${x.hours ? `<p class="mu">Open: ${esc(x.hours)}</p>` : ""}
+    <div class="row">${x.phone ? `<a class="btn" href="${esc(telOf(x.phone))}">Call ${esc(x.phone)}</a>` : ""}
+    ${wa ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">WhatsApp</a>` : ""}
+    ${where ? `<a class="btn alt" target="_blank" rel="noopener" href="${esc(mapLink(x))}">Get directions</a>` : ""}</div></section>`
+  + (offerOn(x) ? `<div class="offer"><b>${esc(x.offer.text)}</b><span class="pill ad">Sponsored</span></div>` : "")
+  + ((x.products || []).length ? `<h2>Products and prices</h2><div class="grid">${x.products.map(p => `<div class="card"><h3>${esc(p[0])}</h3><p class="mu">${p[1] !== undefined && p[1] !== "" ? money(p[1]) : ""}</p></div>`).join("")}</div>` : "")
+  + `<h2>Share this business</h2><div class="row"><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.name + " " + link(x.id))}">Share on WhatsApp</a><button class="btn alt" data-act="copy" data-v="${esc(link(x.id))}">Copy link</button></div>
+  <p class="mu" style="margin-top:20px">Listed with the business's permission.${fix ? ` <a href="${esc(fix)}" target="_blank" rel="noopener">Wrong details, or want it removed?</a>` : ""}</p>`;
+},
+
+list: () => {
+  const msg = `Hello Zenvika, I would like my business listed.\n\nBusiness name:\nType of business:\nCountry, city and area:\nStreet address or landmark:\nPhone number (with country code):\nWhatsApp number (optional):\nOpening hours (optional):\nProducts and prices (optional):\n\nI confirm I am allowed to list this business, and I agree to these details being shown publicly on Zenvika.`;
+  const btns = (CW ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CW}?text=${encodeURIComponent(msg)}">Send details on WhatsApp</a>` : "")
+    + (CE ? `<a class="btn alt" href="mailto:${esc(CE)}?subject=${encodeURIComponent("List my business on Zenvika")}&body=${encodeURIComponent(msg)}">Send details by email</a>` : "");
+  return `<h1>List your business</h1><p class="lead">Get found by people searching for what you sell, near where they are.</p>
+  <div class="grid"><div class="card"><h3>1. Send your details</h3><p class="mu">Business name, type, location, phone number, and products if you like.</p></div>
+  <div class="card"><h3>2. You say yes</h3><p class="mu">We only list a business with the owner's permission.</p></div>
+  <div class="card"><h3>3. You go live</h3><p class="mu">We add your page. Customers can call, message and get directions.</p></div>
+  <div class="card"><h3>Changes or removal</h3><p class="mu">Message us any time and we will update or remove your listing.</p></div></div>
+  <div class="row">${btns || '<span class="mu">Contact details are coming soon.</span>'}</div>
+  <p class="mu" style="margin-top:14px">Your phone number and location will be visible to everyone who visits your page.</p>`;
+},
+
+promote: () => `<h1>Get found free</h1><p class="lead">Free ways to get more customers. Create ready-to-paste text for your profiles.</p>
+  <div class="card"><div class="two"><div><label for="gb">Choose a listed business</label><select id="gb">${opts(BIZ)}</select></div>${fld("gn", "Business name", "e.g. a$k Fresh Bakery")}</div>
+  <div class="two" style="margin-top:10px">${fld("gt", "Type of business", "e.g. Bakery")}${fld("ga", "Areas you serve (separate with commas)", "e.g. Ntinda, Kampala")}</div>
+  <div style="margin-top:10px">${fld("gp", "Phone or WhatsApp number (optional)", "e.g. +256700000000")}</div>
+  <div class="row"><button class="btn" data-act="gen">Create my text</button></div></div><div id="adout"></div>
+  <h2>1. Claim your Google Business Profile (free)</h2><ol class="pl">
+  <li>On a computer, go to <b>business.google.com/add</b> and choose <b>Add your business</b>. If your shop already shows on Google Maps, search for it and choose <b>Claim this business</b>.</li>
+  <li>Enter your name, type of business, address (or the areas you serve) and phone number.</li>
+  <li>Choose a <b>verification</b> option. Google shows the ones available for you.</li>
+  <li>Add your opening hours, photos and the description above. Put your Zenvika page link as your website.</li>
+  <li>Ask happy customers for a review, and reply to every review politely.</li></ol>
+  <h2>2. Set up WhatsApp Business (free app)</h2><p class="mu">Install the WhatsApp Business app, add your profile and a product catalogue, and switch on the greeting and away messages above.</p>
+  <h2>3. Keep your details the same everywhere</h2><p class="mu">Use the same name, phone number and address on Google, WhatsApp, social media and Zenvika.</p>
+  <h2>4. Share your Zenvika page</h2><p class="mu">Post your link on your WhatsApp status and social pages, and print it as a QR code for your shop window using any free QR code generator. Only post in groups where it is allowed.</p>`,
+
+assistant: () => `<div class="noprint"><h1>AI assistant</h1>
+  <p class="lead">Make a brochure, get a 30-day marketing plan, or ask for advice. Everything here is free.${AI_URL ? "" : " Smart built-in tools are on, and optional free AI can be added later."}</p>
+  <div class="card"><div class="two"><div><label for="ai_pick">Choose a listed business (optional)</label><select id="ai_pick">${opts(BIZ)}</select></div>${fld("ai_name", "Business name", "e.g. a$k Fresh Bakery")}</div>
+  <div class="two" style="margin-top:10px">${fld("ai_type", "Type of business", "e.g. Bakery")}${fld("ai_area", "Where are you?", "Street or landmark, area, city")}</div>
+  <div class="two" style="margin-top:10px">${fld("ai_phone", "Phone or WhatsApp", "+256700000000")}${fld("ai_hours", "Opening hours (optional)", "Mon to Sat, 7am to 7pm")}</div>
+  <div style="margin-top:10px"><label for="ai_sells">What you sell, one per line, with prices if you like</label><textarea id="ai_sells" placeholder="Sourdough loaf - 8000&#10;Butter croissant - 3500"></textarea></div>
+  <div class="two" style="margin-top:10px">${fld("ai_cust", "Who are your customers?", "e.g. families and offices nearby")}${fld("ai_diff", "What makes you different?", "e.g. baked fresh every morning")}</div>
+  <div class="two" style="margin-top:10px">${fld("ai_spec", "Special offer (optional)", "e.g. Buy 2 loaves, get a free bun")}
+  <div><label for="ai_col">Brochure colours</label><select id="ai_col"><option value="auto">Surprise me</option><option value="0">Blue and gold</option><option value="1">Green and yellow</option><option value="2">Red and teal</option><option value="3">Purple and orange</option><option value="4">Teal and pink</option></select></div></div>
+  ${AI_URL ? `<div class="two" style="margin-top:10px">${fld("ai_lang", "Language", "English", 'value="English"')}<div><label for="ai_code">Access code (for free AI)</label><input id="ai_code" type="password" autocomplete="off" placeholder="Optional, given to listed businesses"></div></div>` : ""}
+  <div class="row"><button class="btn" data-ai="brochure">Make my brochure</button><button class="btn alt" data-ai="plan">30-day marketing plan</button></div>
+  <div style="margin-top:14px"><label for="ai_q">Ask the advisor a question</label><input id="ai_q" placeholder="e.g. How do I get more customers on weekdays?"></div>
+  <div class="row"><button class="btn alt" data-ai="advise">Ask</button></div>
+  <p class="mu">Do not type personal details about customers or other people. Check everything before you print or share it.</p></div></div><div id="ai_out"></div>`,
+
+privacy: s => s === "owners"
+ ? `<h1>Privacy for business owners</h1><p class="lead">You stay in control of your information.</p>
+  <div class="card"><h3>What we collect</h3><p class="mu">Your company name, a private business phone number, and a passcode you choose (we cannot read it). You sign in with your phone number. No email address is needed. We also keep the business details you enter, your products, photos and services, and the records you choose to keep: enquiries, tasks, sales and team members. We do not ask for national ID numbers, and we do not use advertising trackers.</p></div>
+  <div class="card"><h3>What the public sees</h3><p class="mu">Nothing until you publish. After that: your business name, type, description, area, and only the contact details you chose to fill in (phone, WhatsApp, street address, hours), plus your logo and visible products. Leave a field empty to keep it private.</p></div>
+  <div class="card"><h3>Your records are separate</h3><p class="mu">Each business can only see its own records. Your team sees only the tools you allow, and important changes to your team and page are logged for you.</p></div>
+  <div class="card"><h3>Visitor enquiries</h3><p class="mu">Visitors can send an enquiry without an account. Their name and contact details are optional. Use them only to answer the enquiry, and follow the data protection laws that apply where you operate.</p></div>
+  <div class="card"><h3>Zenvika AI</h3><p class="mu">The brochure, design and advice tools run on your device and send nothing anywhere. Your product photo stays on your device unless you save a design to your business or choose AI photo tips. If Gemini AI is on and you use it, what you type (and a photo, if you choose AI photo tips) is sent through our server to Google's Gemini AI. On the free plan Google may use it to improve its products. We do not store it. Please do not include personal details about customers or other people. Nothing is published, sent or paid for without your approval.</p></div>
+  <div class="card"><h3>Deleting your data</h3><p class="mu">You can delete products, enquiries, tasks, sales and team members at any time, and delete your whole business and all its data from your Profile. To delete your sign-in account too, contact us.</p></div>
+  <p class="mu"><a href="privacy.html">Read the full privacy policy</a></p>`
+ : `<h1>Privacy for visitors</h1><p class="lead">You can use Zenvika without giving us anything.</p>
+  <div class="card"><h3>No account needed</h3><p class="mu">You can search and read business pages without signing up or giving your name.</p></div>
+  <div class="card"><h3>What you type stays with you</h3><p class="mu">The business type, country and locations you enter are used only in your own browser to filter the list. They are not sent to us or to businesses, and they are forgotten when you close the page.</p></div>
+  <div class="card"><h3>Sponsored offers are optional</h3><p class="mu">They are off until you turn them on, always labelled "Sponsored", and matched only to what you entered.</p></div>
+  <div class="card"><h3>Sending an enquiry</h3><p class="mu">Your message goes to that business only. Your name and contact details are optional: share them only if you want a reply. The business will see whatever you type.</p></div>
+  <div class="card"><h3>Contacting a business</h3><p class="mu">When you tap Call, WhatsApp or Get directions, your phone opens that app or website. Their own privacy rules apply from then on.</p></div>
+  <div class="card"><h3>Standard technical records</h3><p class="mu">Like any website, our hosting provider may record technical details such as your IP address when you visit, for security and reliability.</p></div>
+  <p class="mu"><a href="privacy.html">Read the full privacy policy</a></p>`
+};
+
+/* ===== Search results: in the visitor's locations first, then the same kind country-wide ===== */
+function res() {
+  const t = norm(F.type), cn = norm(F.country), hasA = F.areas.length > 0;
+  const typeOk = b => !t || norm(b.type + " " + b.name).includes(t) || (!!b.type && t.includes(norm(b.type)));
+  const cnOk = b => !cn || norm(b.country) === cn;
+  const areaOk = b => F.areas.some(a => norm(locText(b)).includes(norm(a)));
+  const card = b => `<a class="card lnk bc" href="#b/${esc(b.id)}">${window.VArt ? VArt.badge(b) : ""}<h3>${esc(b.name)}</h3><p class="mu">${esc(b.about)}</p><span class="pill">${esc(b.type)}</span> ${esc([b.area, b.city].filter(Boolean).join(", "))}</a>`;
+  const near = hasA ? BIZ.filter(b => typeOk(b) && cnOk(b) && areaOk(b)) : [];
+  const seen = new Set(near.map(b => b.id)), wide = BIZ.filter(b => typeOk(b) && cnOk(b) && !seen.has(b.id));
+  let ads = "", note = "";
+  if (F.feat) {
+    if (!t || !hasA) note = '<p class="mu">Enter a business type and add at least one location to see sponsored offers.</p>';
+    else {
+      const hits = BIZ.filter(b => offerOn(b) && typeOk(b) && cnOk(b) && hit(b.offer.areas || []));
+      if (hits.length) ads = `<h2>Sponsored offers for you</h2><div class="grid">${hits.map(b => `<div class="card spons"><span class="pill ad">Sponsored</span><h3>${esc(b.offer.text)}</h3><p class="mu">${esc(b.name)}</p><a class="btn" href="#b/${esc(b.id)}">View business</a></div>`).join("")}</div>`;
+    }
+  }
+  const label = t ? esc(F.type) : "businesses", place = cn ? esc(F.country) : "all countries";
+  $("#res").innerHTML = note + ads
+    + (hasA ? `<h2>${near.length} in your locations</h2><div class="grid">${near.map(card).join("") || '<p class="mu">Nothing found in your locations yet. See the wider list below.</p>'}</div>` : "")
+    + `<h2>${hasA ? "More " + label + " across " + place : (t ? "All " + label + " across " + place : "All businesses")}</h2><div class="grid">${wide.map(card).join("") || '<p class="mu">No businesses listed yet.</p>'}</div>`;
+}
+
+/* ===== Get found free: ready-to-paste text ===== */
+const adBlock = (id, title, lines, note) => `<div class="card"><h3>${title}</h3>${note ? `<p class="mu">${note}</p>` : ""}<pre class="pre" id="${id}">${esc(lines.join("\n"))}</pre><button class="btn alt" data-act="copyblock" data-t="${id}">Copy</button></div>`;
+function makeAds() {
+  const name = val("gn"), type = val("gt"), phone = val("gp"), areas = val("ga").split(",").map(s => s.trim()).filter(Boolean);
+  if (!name || !type) return toast("Add the business name and type");
+  const tl = type.toLowerCase(), a = areas[0], sel = byId(val("gb")), url = sel ? link(sel.id) : "";
+  $("#adout").innerHTML =
+    adBlock("o1", "Google Business Profile description", [`${name} is a ${tl}${areas.length ? " serving " + areas.join(", ") : ""}. ${phone ? "Call or WhatsApp us on " + phone + ". " : ""}Visit us, see our products and prices, and get directions in one tap.`], "Paste this when you set up your profile.")
+    + adBlock("o2", "WhatsApp Business messages", [`Hello! Thanks for contacting ${name}. How can we help you today? Tell us what you are looking for and we will reply as soon as we can.`, `Thanks for your message. ${name} is closed right now. We will reply when we open.`], "A greeting and an away message.")
+    + adBlock("o3", "Bio for Facebook, Instagram or TikTok", [`${type}${a ? " in " + a : ""}${phone ? " | Call or WhatsApp " + phone : ""}${url ? " | " + url : ""}`], "")
+    + adBlock("o4", "Status or post to share", [`${name}: ${tl}${a ? " in " + a : ""}. Come and see us${phone ? ", or call " + phone : ""}.${url ? " " + url : ""}`], "")
+    + adBlock("o5", "Message asking happy customers for a review", [`Thank you for choosing ${name}! If you were happy with us, please leave a short review on Google Maps. It helps other people find us.`], "Never pay for reviews.");
+}
+
+/* ===== Assistant: built-in design engine, playbook and optional free AI ===== */
+const PAL = [["#1d4ed8", "#f59e0b", "#eff6ff"], ["#15803d", "#eab308", "#f0fdf4"], ["#be123c", "#0f766e", "#fff1f2"], ["#7e22ce", "#f97316", "#faf5ff"], ["#0f766e", "#e11d48", "#f0fdfa"], ["#b45309", "#1d4ed8", "#fffbeb"], ["#111827", "#10b981", "#f3f4f6"], ["#0369a1", "#dc2626", "#f0f9ff"]];
+const FONTS = ['system-ui,"Segoe UI",sans-serif', 'Georgia,"Times New Roman",serif', '"Trebuchet MS","Segoe UI",sans-serif', '"Palatino Linotype",Palatino,serif', 'Verdana,Geneva,sans-serif'];
+const DECOR = [["radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 12%,transparent 13%),radial-gradient(circle at 80% 70%,rgba(255,255,255,.14) 0 18%,transparent 19%)", "auto"], ["repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 10px,transparent 10px 22px)", "auto"], ["linear-gradient(135deg,rgba(255,255,255,.16) 0 35%,transparent 35%)", "auto"], ["radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px)", "18px 18px"]];
+const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const KIND = [[/bak|cake|food|restaur|cafe|kitchen|cater|juice|farm|produce|butcher|grocer/, "food"], [/salon|hair|beauty|barber|nail|spa|makeup/, "beauty"], [/tailor|fashion|cloth|shoe|boutique|wear/, "fashion"], [/electr|phone|repair|computer|solar|mechanic|garage|hardware/, "tech"]];
+const WHY = {
+  food: ["Fresh and prepared with care every day", "Honest prices and generous portions", "Easy to order by call or WhatsApp", "A taste you will want to come back for"],
+  beauty: ["Clean, calm and welcoming", "Skilled care that suits you", "Book quickly by call or WhatsApp", "Looks that last, prices that make sense"],
+  fashion: ["Made or chosen to fit you well", "Quality finishing you can see", "Fair prices and honest advice", "Quick turnaround you can rely on"],
+  tech: ["Fast, honest and reliable service", "Clear prices before we start", "Quality parts and a careful finish", "Support you can call after the job"],
+  gen: ["Friendly service you can count on", "Fair prices with no surprises", "Quick to reach by call or WhatsApp", "Local people who know your area"]
+};
+const kindOf = t => { const x = norm(t); for (const [r, k] of KIND) if (r.test(x)) return k; return "gen"; };
+const aiBiz = () => ({ name: val("ai_name"), type: val("ai_type"), area: val("ai_area"), phone: val("ai_phone"), hours: val("ai_hours"), sells: val("ai_sells"), customers: val("ai_cust"), different: val("ai_diff"), special: val("ai_spec"), language: val("ai_lang") || "English" });
+const placeOf = b => { const p = (b.area || "").split(",").map(s => s.trim()).filter(Boolean); return p.length > 1 ? p[p.length - 2] : (p[0] || ""); };
+const offersOf = b => b.sells.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 8).map(l => { const m = l.match(/^(.*?)\s*[-:–]\s*(.*)$/); return m && m[1] ? { name: m[1], price: m[2] } : { name: l, price: "" }; });
+
+function engineCopy(b, seed) {
+  const r = rng(hash(b.name + "|c") + seed * 131), pick = a => a[Math.floor(r() * a.length)];
+  const t = b.type, tl = t.toLowerCase(), c = b.customers, d = b.different, n = b.name, pl = placeOf(b);
+  const why = d ? [cap(d)] : [], pool = WHY[kindOf(t)].slice().sort(() => r() - 0.5);
+  while (why.length < 3) why.push(pool.shift());
+  return {
+    headline: pick([n, `Welcome to ${n}`, `${n}: ${t}`]),
+    tagline: pick([`${t}${pl ? " in " + pl : ""}, done right`, `Your local ${tl}${pl ? " in " + pl : ""}`, d ? cap(d) : `Quality ${tl} you can trust`, `Good ${tl}. Good prices. Good people.`]),
+    about: pick([`${n} is a ${tl}${pl ? " in " + pl : ""}.${c ? " We serve " + c + "." : ""} Come and see the difference.`, `At ${n}, we look after ${c || "every customer"} with honest ${tl} service${pl ? " in " + pl : ""}. Visit us or call today.`, `Looking for a ${tl}${pl ? " in " + pl : ""}? ${n} is ready to help${c ? ", especially " + c : ""}.`]),
+    why, cta: pick(["Call or message us today", "Visit us today", "Order today", "Come and see us"])
+  };
+}
+
+let LASTC = null, LASTB = null, DESIGN = 0;
+function brochureHtml(c, b, n) {
+  const r = rng(hash(b.name + "|" + b.type) + n * 7919), pick = a => a[Math.floor(r() * a.length)];
+  const random = pick(PAL), col = val("ai_col"), pal = /^\d+$/.test(col) ? PAL[+col] : random;
+  const lay = pick(["a", "b", "c", "d"]), font = pick(FONTS), dc = pick(DECOR);
+  const sel = byId(val("ai_pick")), offers = offersOf(b);
+  const price = x => /^[\d,\s]+$/.test(x) ? money(x.replace(/[^\d]/g, "")) : x;
+  const contact = [b.area && `Location: ${esc(b.area)}`, b.phone && `Call or WhatsApp: ${esc(b.phone)}`, b.hours && `Open: ${esc(b.hours)}`, sel && `Find us on Zenvika: ${esc(link(sel.id))}`].filter(Boolean);
+  return `<div class="sheet lay-${lay}" style="--p:${pal[0]};--a:${pal[1]};--s:${pal[2]};--f:${font};--d:${dc[0]};--ds:${dc[1]}">
+  <div class="bh"><h1>${esc(c.headline)}</h1><p>${esc(c.tagline)}</p></div>
+  <div class="bm"><h2>About us</h2><p>${esc(c.about)}</p>
+  ${offers.length ? `<h2>What we offer</h2><div class="bgrid">${offers.map(o => `<div class="bi"><b>${esc(o.name)}</b>${o.price ? `<em>${esc(price(o.price))}</em>` : ""}</div>`).join("")}</div>` : ""}
+  <h2>Why choose us</h2><ul>${c.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+  ${b.special ? `<div class="bo"><b>Special offer</b><span>${esc(b.special)}</span></div>` : ""}</div>
+  <div class="bc"><h2>${esc(c.cta)}</h2>${contact.map(l => `<p>${l}</p>`).join("")}</div></div>`;
+}
+
+const PLAY = [
+  [/customer|sales|grow|clients|slow|busy|weekday/, "Getting more customers", ["Ask your last 10 customers how they found you, then do more of that.", "Post your phone number and page link on your WhatsApp status every day this week.", "Offer one simple reason to come now, such as a weekday offer or a small free extra.", "Ask every happy customer to bring or recommend one friend."], "calls and WhatsApp messages each week"],
+  [/price|pricing|charge|expens|cheap|profit|margin/, "Setting your prices", ["Write down what each item costs you: materials, transport, your time.", "Add a profit you can live on. Selling cheaper than costs is the fastest way to close.", "Compare 3 nearby sellers, then decide: match, beat on quality, or charge more for something clearly better.", "Offer a small, medium and large option so customers can choose."], "profit left per item, not just sales"],
+  [/offer|promo|discount|advert|ads|market/, "Offers and promotion", ["Make the offer simple: buy 2, get 1 free works better than a complicated percentage.", "Give it a short end date, about a week, so people act.", "Tell past customers one by one on WhatsApp, then post it on your status.", "Never give away more than your profit allows. Test it for one week first."], "how many people mention the offer"],
+  [/whatsapp|facebook|instagram|tiktok|social|post/, "WhatsApp and social media", ["Switch to WhatsApp Business and set a greeting, an away message and a catalogue.", "Post real photos of your work and prices three times a week.", "Reply within the hour. Fast replies win sales.", "Use the same name, photo and phone number everywhere."], "new chats started each week"],
+  [/google|maps|review|rating|found|online|website|search/, "Being found on Google", ["Claim your free Google Business Profile.", "Add your hours, phone number, photos and a clear description.", "Ask 5 happy customers for a review, and reply to each review politely.", "Put your Zenvika link as your website."], "calls, direction requests and new reviews"],
+  [/regular|loyal|return|repeat|service|complaint|retain/, "Keeping customers", ["Thank every customer by name when you can.", "Fix complaints fast and say sorry first. A solved problem often creates a loyal customer.", "Keep a simple list of regulars and message them about new items.", "Give a small reward for the 5th purchase."], "how many customers come back within a month"],
+  [/cash|money|record|book|expense|loan|saving|budget/, "Cash and records", ["Write every sale and every expense in a notebook, every day.", "Keep business money apart from personal money, even if it is two separate mobile money wallets.", "Pay yourself a fixed amount each week.", "Set aside a little each week for slow days and restocking."], "weekly profit: sales minus costs"],
+  [/compet|rival|different|stand out|brand|logo/, "Standing out", ["Choose one thing you do better than others, such as speed, freshness, quality or friendliness.", "Say it in one short line and use it everywhere.", "Ask customers why they chose you and repeat their words.", "Keep your sign, name and colours the same every time."], "how many new customers say they chose you for that reason"]
+];
+function enginePlan(b, seed) {
+  const r = rng(hash(b.name + "|p") + seed), pick = a => a[Math.floor(r() * a.length)], n = b.name, t = b.type.toLowerCase();
+  return `30-day marketing plan for ${n}
+
+Week 1: Get set up
+- Claim your free Google Business Profile and add photos, hours and your phone number.
+- Switch to WhatsApp Business and write a greeting and an away message.
+- Write down your 3 best sellers and their prices.
+
+Week 2: Tell people you exist
+- Post your page link on your WhatsApp status every day this week.
+- Ask 5 happy customers for a Google review.
+- Put a sign or QR code at your door.
+
+Week 3: Give people a reason to buy
+- Run one simple offer for 7 days, such as "buy 2, get 1 free".
+- Message past customers about it, one by one.
+- Post photos of your ${t} work or products.
+
+Week 4: Keep them coming back
+- Thank new customers and ask what they liked.
+- Reply to every review politely.
+- Ask each customer to recommend you to one friend.
+
+What to measure: calls, WhatsApp messages and new reviews each week.
+Biggest quick win: ${pick(["ask for reviews after every good sale", "reply to every message within the hour", "post one clear photo with the price every day", "run one 7-day offer and tell your past customers"])}.`;
+}
+function engineAdvice(q) {
+  const x = norm(q);
+  const best = PLAY.map(p => ({ p, s: p[0].test(x) ? 1 : 0 })).find(o => o.s) || null;
+  const p = best ? best.p : [null, "A simple growth plan", ["Know exactly who your best customer is and what they want.", "Make it easy to reach you: phone, WhatsApp and a Google listing.", "Give people one clear reason to choose you over others.", "Ask for reviews and recommendations after every good sale."], "calls and messages each week"];
+  return `${p[1]}\n\n${p[2].map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nWhat to measure: ${p[3]}.`;
+}
+
+async function aiCall(payload) {
+  if (!window.vaiGem || !window.vaiOn || !window.vaiOn()) throw new Error("off");
+  return window.vaiGem(payload.mode, { question: payload.question });
+}
+async function runAI(kind, btn) {
+  const b = aiBiz(), out = $("#ai_out");
+  if (kind === "advise") { if (!val("ai_q")) return toast("Type your question first"); }
+  else if (!b.name || !b.type) return toast("Add the business name and type");
+  btn.disabled = true;
+  out.innerHTML = '<div class="spin mid" role="progressbar" aria-label="Working"></div>';
+  let note = "", viaAI = false;
+  const bb = kind === "advise" ? { name: b.name || "my business", type: b.type || "business", area: b.area, sells: b.sells, customers: b.customers, different: b.different, special: b.special, language: b.language } : b;
+  try {
+    if (kind === "brochure") {
+      DESIGN = 0; LASTB = b; LASTC = engineCopy(b, 0);
+      if (window.vaiOn && window.vaiOn()) {
+        try { const j = await aiCall({ mode: "brochure", biz: b }); const o = j.copy || {}; ["headline", "tagline", "about", "cta"].forEach(k => { if (o[k]) LASTC[k] = o[k]; }); if (Array.isArray(o.why) && o.why.length >= 3) LASTC.why = o.why.slice(0, 3); note = "Wording written with free AI. Design made by Zenvika."; }
+        catch (e) { note = (e.message === "off" ? note : "AI is unavailable right now, so the standard version was used."); }
+      }
+      draw_brochure(note);
+    } else {
+      let text = "";
+      if (window.vaiOn && window.vaiOn()) { try { text = (await aiCall({ mode: kind, biz: bb, question: val("ai_q") })).text; viaAI = true; } catch (e) { text = ""; } }
+      if (!text) text = kind === "plan" ? enginePlan(b, hash(b.name + Date.now())) : engineAdvice(val("ai_q"));
+      out.innerHTML = `<div class="card noprint"><div class="aitext">${esc(text)}</div><p class="mu">This is general guidance, not professional advice. Check important decisions with someone you trust.</p></div>`;
+    }
+  } catch (e) { out.innerHTML = '<div class="card noprint"><p>Something went wrong. Please try again.</p></div>'; }
+  btn.disabled = false;
+}
+function draw_brochure(note) {
+  $("#ai_out").innerHTML = brochureHtml(LASTC, LASTB, DESIGN)
+    + `<div class="row noprint" style="justify-content:center"><button class="btn" data-ai="restyle">New design</button><button class="btn alt" data-ai="print">Print or save as PDF</button></div>
+    <p class="mu noprint" style="text-align:center">${esc(note || "Click New design for a different look.")} Check names, prices and phone numbers before you print or share.</p>`;
+}
+
+/* ===== Navigation, menu and drawing ===== */
+function route() {
+  const [r, s] = location.hash.slice(1).split("/");
+  if (r === "b") return ["b", s];
+  return FLOW.find(y => y[0] === r && y[1] === s) || FLOW.find(y => y[0] === r) || FLOW[0];
+}
+const idx = r => FLOW.findIndex(x => x[0] === r[0] && x[1] === r[1]);
+function go(d) { const f = FLOW[idx(route()) + d]; if (f) location.hash = "#" + f.filter(Boolean).join("/"); }
+function closeMenu() { $("#menu").hidden = true; $("#menubtn").setAttribute("aria-expanded", "false"); document.body.classList.remove("noscroll"); }
+function tabs(r) {
+  const k = r[0], s = r[1], on = x => x ? ' aria-current="page"' : "";
+  $("#main").innerHTML = MAIN.map(m => `<a href="#${m[0]}"${on(k === m[0] || (m[0] === "discover" && k === "b"))}>${m[1]}</a>`).join("");
+  const sb = k === "privacy" ? [["privacy/visitors", "For visitors", s !== "owners"], ["privacy/owners", "For business owners", s === "owners"]] : null;
+  $("#sub").hidden = !sb;
+  $("#sub").innerHTML = sb ? sb.map(x => `<a href="#${x[0]}"${on(x[2])}>${x[1]}</a>`).join("") : "";
+  const grp = (t, items) => `<div class="mg"><div class="mh">${t}</div>${items.map(x => `<a href="#${x[0]}"${on(x[2])}>${x[1]}</a>`).join("")}</div>`;
+  $("#menu").innerHTML = grp("Explore", [["home", "Home", k === "home"], ["discover", "Find businesses", k === "discover" || k === "b"], ["list", "List your business", k === "list"]])
+    + grp("Free tools", [["promote", "Get found free", k === "promote"], ["assistant", "AI assistant", k === "assistant"]])
+    + grp("Privacy", [["privacy/visitors", "For visitors", k === "privacy" && s !== "owners"], ["privacy/owners", "For business owners", k === "privacy" && s === "owners"]]);
+  document.querySelectorAll(".tabs [aria-current]").forEach(a => a.scrollIntoView({ inline: "center", block: "nearest" }));
+}
+function draw(dir = 0) {
+  const r = route(), k = r[0], v = $("#view");
+  tabs(r); v.className = ""; v.innerHTML = V[k](r[1]); void v.offsetWidth;
+  v.className = dir > 0 ? "r" : dir < 0 ? "l" : "";
+  if (k === "discover") res();
+}
+
+/* ===== Events ===== */
+const ACT = {
+  menu: () => { const m = $("#menu"), open = m.hidden; m.hidden = !open; $("#menubtn").setAttribute("aria-expanded", String(open)); document.body.classList.toggle("noscroll", open); },
+  copy: e => { try { navigator.clipboard.writeText(e.dataset.v); toast("Link copied"); } catch (x) { toast("Copy the link from the address bar"); } },
+  copyblock: e => { try { navigator.clipboard.writeText($("#" + e.dataset.t).textContent); toast("Copied"); } catch (x) { toast("Select the text and copy it"); } },
+  gen: () => makeAds(),
+  addarea: () => { const i = $("#area"); i.value.split(",").map(s => s.trim()).filter(Boolean).forEach(a => { if (!F.areas.some(x => norm(x) === norm(a))) F.areas.push(a); }); i.value = ""; upArea(); i.focus(); },
+  rmarea: e => { F.areas = F.areas.filter(a => a !== e.dataset.a); upArea(); }
+};
+document.addEventListener("click", e => {
+  if (e.target.closest("#menu a")) closeMenu();
+  const a = e.target.closest("[data-act]"); if (a && ACT[a.dataset.act]) ACT[a.dataset.act](a);
+  const i = e.target.closest("[data-ai]");
+  if (i) { const k = i.dataset.ai; if (k === "print") window.print(); else if (k === "restyle") { DESIGN++; draw_brochure("New design ready."); } else runAI(k, i); }
+});
+document.addEventListener("input", e => { const k = e.target.dataset.f; if (k) { F[k] = e.target.type === "checkbox" ? e.target.checked : e.target.value; res(); } });
+document.addEventListener("change", e => {
+  const set = (id, v) => { const el = $("#" + id); if (el) el.value = v || ""; };
+  if (e.target.id === "ai_pick" || e.target.id === "gb") {
+    const x = byId(e.target.value); if (!x) return;
+    if (e.target.id === "gb") { set("gn", x.name); set("gt", x.type); set("ga", [x.area, x.city].filter(Boolean).join(", ")); set("gp", x.phone); return; }
+    set("ai_name", x.name); set("ai_type", x.type); set("ai_area", locText(x)); set("ai_phone", x.phone); set("ai_hours", x.hours);
+    set("ai_sells", (x.products || []).map(p => p[1] !== undefined && p[1] !== "" ? `${p[0]} - ${p[1]}` : p[0]).join("\n")); set("ai_spec", offerOn(x) ? x.offer.text : "");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeMenu();
+  if (e.target.id === "area" && e.key === "Enter") { e.preventDefault(); ACT.addarea(); return; }
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1);
+});
+let cur = -1;
+addEventListener("hashchange", () => { const n = idx(route()), d = n < 0 || cur < 0 ? 0 : Math.sign(n - cur); cur = n; closeMenu(); draw(d); scrollTo(0, 0); });
+let sx = null, sy = 0, skip = false;
+document.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; skip = !!e.target.closest("input,select,textarea,.tabs,.menu,.sheet"); }, { passive: true });
+document.addEventListener("touchend", e => { if (skip || sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) go(dx < 0 ? 1 : -1); }, { passive: true });
+
+/* ===== Start ===== */
+$("#yr").textContent = new Date().getFullYear();
+const splash = $("#splash");
+const hideSplash = () => { if (!splash || !splash.parentNode) return; splash.classList.add("out"); setTimeout(() => splash.remove(), 500); };
+cur = idx(route()); draw(0); setTimeout(hideSplash, 900);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="zenvika-app.js"></script>
+<script src="zenvika-ai.js"></script>
+<script src="zenvika-art.js"></script>
+</body>
+</html>
