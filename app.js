@@ -127,7 +127,7 @@ const FORM = {
   camp: async d => {
     const areas = d.areas.split(",").map(s => s.trim()).filter(Boolean);
     if (!areas.length) return toast("Add at least one area");
-    await q(sb.from("campaigns").insert({ company_id: CUR.id, promo: d.promo.trim(), areas, days: +d.days, budget: +d.b, status: "live", channel: "zenvika" }));
+    await q(sb.from("campaigns").insert({ company_id: CUR.id, promo: d.promo.trim(), areas, days: +d.days, budget: +d.b, status: "live", channel: "quecto" }));
     toast("Campaign live"); await refresh();
   },
   gdraft: async d => {

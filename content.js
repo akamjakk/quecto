@@ -1,6 +1,6 @@
 // All routes and page text live here. To add a page: add a route/sub entry
 // below, then add a matching line in `pages`.
-const zenvika = {
+const quecto = {
   routes: [
     { id: "home", label: "Home" },
     { id: "business", label: "For businesses", subs: [
@@ -27,7 +27,7 @@ const zenvika = {
     { id: "discover", label: "Discover" },
     { id: "apps", label: "Apps", subs: [
       { id: "nest", label: "Nest" },
-      { id: "zenvika", label: "zenvika" },
+      { id: "quecto", label: "quecto" },
       { id: "future", label: "Future apps" },
     ]},
     { id: "privacy", label: "Privacy and security", subs: [
@@ -89,13 +89,13 @@ const zenvika = {
       "Build custom roles such as Marketing Manager or Content Manager.",
       "Ownership and critical settings stay with the owner."]],
 
-    "marketing/local": ["zenvika local network", "Promote to people in the areas you choose.", [
+    "marketing/local": ["quecto local network", "Promote to people in the areas you choose.", [
       "Pick a promotion, choose an area, set duration and budget.",
       "Review, then publish.",
       "Sponsored content is always clearly labelled."]],
     "marketing/google": ["Google Ads support", "Connect your own Google Ads account.", [
       "Available where Google's current APIs, policies and account rules allow.",
-      "zenvika does not replace Google's ad network."]],
+      "quecto does not replace Google's ad network."]],
     "marketing/results": ["Results you can understand", "Simple summaries for busy owners.", [
       "Ad views, profile visits, product views and clicks.",
       "Shares where they can be measured.",
@@ -106,7 +106,7 @@ const zenvika = {
       "Suggest improvements based on campaign results."]],
 
     "apps/nest": ["Nest", "A Creator Hub app.", ["Download it from your app store."], ["Google Play", "App Store", "Learn more"]],
-    "apps/zenvika": ["zenvika", "Build. Market. Grow.", ["Open the business platform in your browser."], ["Open platform"]],
+    "apps/quecto": ["quecto", "Build. Market. Grow.", ["Open the business platform in your browser."], ["Open platform"]],
     "apps/future": ["Future apps", "More products from Creator Hub are on the way.", ["Each app will have its own logo, description and download links."], ["Notify me"]],
 
     "privacy/visitors": ["Privacy for visitors", "You stay in control.", [
@@ -122,14 +122,14 @@ const zenvika = {
       "Sponsored content is always labelled."]],
     "privacy/security": ["Security", "Designed in from the start.", [
       "Role-based access control and an activity log.",
-      "Separate security boundaries between zenvika and other Creator Hub products.",
+      "Separate security boundaries between quecto and other Creator Hub products.",
       "Legal and privacy text reviewed by professionals before launch."]],
 
     "pricing": ["Pricing", "To be decided. Planned ideas:", [
       "Free company presence.",
       "Optional paid promotion and featured placement.",
       "Optional premium tools for larger teams and analytics."]],
-    "about": ["About Creator Hub", "Creator Hub is the home of Nest, zenvika and future apps.", [
+    "about": ["About Creator Hub", "Creator Hub is the home of Nest, quecto and future apps.", [
       "Each product has its own backend and database.",
       "Shared login may come later, with clear security boundaries."]],
   },

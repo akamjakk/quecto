@@ -1,6 +1,6 @@
 "use strict";
-/* zenvika platform layer: business accounts, public storefronts, dashboard, enquiries, tasks, sales records,
-   team permissions, saved designs, and Apps & Downloads. It extends the existing zenvika site; it does not replace it.
+/* quecto platform layer: business accounts, public storefronts, dashboard, enquiries, tasks, sales records,
+   team permissions, saved designs, and Apps & Downloads. It extends the existing quecto site; it does not replace it.
    A product of akorix. No payments, no Google Ads, nothing is published without the owner's approval. */
 (function () {
   const U = (typeof SUPABASE_URL === "string" ? SUPABASE_URL : "").trim(), K = (typeof SUPABASE_KEY === "string" ? SUPABASE_KEY : "").trim();
@@ -8,7 +8,7 @@
   let ME = null, MY = null, DASH = "overview", dirAt = 0, ENQ = "", PENDING = "";
   /* Sign-in is a phone number plus a passcode the person chooses. Behind the scenes the number becomes an invented login
      address that never receives mail. A short recovery code (shown once) lets people reset a forgotten passcode. */
-  const DOM = (typeof ACCOUNT_DOMAIN === "string" && ACCOUNT_DOMAIN.trim()) || "accounts.zenvika.test";
+  const DOM = (typeof ACCOUNT_DOMAIN === "string" && ACCOUNT_DOMAIN.trim()) || "accounts.quecto.test";
   const CC = ((typeof DEFAULT_COUNTRY_CODE === "string" ? DEFAULT_COUNTRY_CODE : "256").replace(/\D/g, "")) || "256";
   const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // 32 symbols, no 0/O/1/I to avoid mix-ups
   const rnd = n => { const b = new Uint8Array(n); crypto.getRandomValues(b); return Array.from(b, x => ALPHA[x % 32]).join(""); };
@@ -71,7 +71,7 @@
     $("#sub").innerHTML = sbar ? sbar.map(x => `<a href="#${x[0]}"${on(x[2])}>${x[1]}</a>`).join("") : "";
     const grp = (t, items) => `<div class="mg"><div class="mh">${t}</div>${items.map(x => `<a href="#${x[0]}"${on(x[2])}>${x[1]}</a>`).join("")}</div>`;
     $("#menu").innerHTML = grp("Explore", [["home", "Home", k === "home"], ["discover", "Find businesses", k === "discover" || k === "b"], ["list", "Create your business", k === "list"]])
-      + grp("Free tools", [["promote", "Get found free", k === "promote"], ["assistant", "zenvika AI", k === "assistant"], ["apps", "Apps", k === "apps"]])
+      + grp("Free tools", [["promote", "Get found free", k === "promote"], ["assistant", "quecto AI", k === "assistant"], ["apps", "Apps", k === "apps"]])
       + grp("Privacy", [["privacy/visitors", "For visitors", k === "privacy" && s !== "owners"], ["privacy/owners", "For business owners", k === "privacy" && s === "owners"]])
       + (ME ? grp("Your business", [["d/overview", "Dashboard", k === "d"]]) + '<a href="#home" data-vp="signout">Sign out</a>' : grp("Account", [["account/signin", "Sign in", k === "account" && s === "signin"], ["account/create", "Create account", k === "account" && s === "create"], ["account/join", "Join a team", k === "account" && s === "join"]]));
     document.querySelectorAll(".tabs [aria-current]").forEach(a => a.scrollIntoView({ inline: "center", block: "nearest" }));
@@ -146,7 +146,7 @@
   V.b = id => {
     const x = byId(id);
     if (!x) return dirAt || !sb ? `<h1>Business not found</h1><p class="mu">This page may have been removed or not published yet.</p><a class="btn" href="#discover">Find businesses</a>` : spin;
-    const wa = digits(x.whatsapp), where = locText(x), fix = reach("Hello zenvika, please update or remove the listing for " + x.name + ".", "Update or remove a listing");
+    const wa = digits(x.whatsapp), where = locText(x), fix = reach("Hello quecto, please update or remove the listing for " + x.name + ".", "Update or remove a listing");
     const items = x.items || (x.products || []).map(p => ({ n: p[0], p: p[1] }));
     if (x.db) setTimeout(() => loadGallery(x), 0);
     const card = p => `<div class="card">${p.img ? `<img class="thumb" src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">` : ""}<h3>${esc(p.n)}</h3>${p.k ? `<span class="pill">${esc(p.k)}</span> ` : ""}${p.s === 0 ? '<span class="pill ad">Out of stock</span>' : ""}
@@ -166,8 +166,8 @@
       <p class="mu" style="margin-top:20px">${x.db ? "Published by the business." : "Listed with the business's permission."}${fix ? ` <a href="${esc(fix)}" target="_blank" rel="noopener">Wrong details, or want it removed?</a>` : ""}</p>`;
   };
   V.list = () => {
-    const msg = `Hello, I would like help creating my business page on zenvika.\n\nBusiness name:\nType of business:\nCountry, city and area:\nPhone number (optional):`;
-    const alt = (CW ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${CW}?text=${encodeURIComponent(msg)}">Ask us on WhatsApp</a>` : "") + (CE ? `<a class="btn alt" href="mailto:${esc(CE)}?subject=${encodeURIComponent("Help with my zenvika page")}&body=${encodeURIComponent(msg)}">Email us</a>` : "");
+    const msg = `Hello, I would like help creating my business page on quecto.\n\nBusiness name:\nType of business:\nCountry, city and area:\nPhone number (optional):`;
+    const alt = (CW ? `<a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${CW}?text=${encodeURIComponent(msg)}">Ask us on WhatsApp</a>` : "") + (CE ? `<a class="btn alt" href="mailto:${esc(CE)}?subject=${encodeURIComponent("Help with my quecto page")}&body=${encodeURIComponent(msg)}">Email us</a>` : "");
     return `<h1>Create your business page</h1><p class="lead">Free. Get found by people searching for what you sell, near where they are.</p>
       <div class="grid"><div class="card"><h3>1. Create an account</h3><p class="mu">Your company name, phone number and a passcode. No email, no national ID.</p></div>
       <div class="card"><h3>2. Build your page</h3><p class="mu">Add your details, logo, products and services. You choose which contact details are public.</p></div>
@@ -190,7 +190,7 @@
   V.account = s => {
     if (!sb) return "<h1>Accounts are unavailable</h1><p class=\"mu\">Please try again later.</p>";
     if (s === "recovery") return `<h1>Save your recovery code</h1><p class="lead">If you forget your passcode, this code lets you set a new one. It is shown only once.</p>
-      <div class="card"><div class="keybox" id="keybox">${esc(PENDING)}</div><div class="row"><button class="btn" data-vp="copykey">Copy</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(ME ? ME.login : "")}?text=${encodeURIComponent("zenvika recovery code: " + PENDING)}">Send it to myself on WhatsApp</a><button class="btn alt" data-vp="dlkey">Download</button></div></div>
+      <div class="card"><div class="keybox" id="keybox">${esc(PENDING)}</div><div class="row"><button class="btn" data-vp="copykey">Copy</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/${esc(ME ? ME.login : "")}?text=${encodeURIComponent("quecto recovery code: " + PENDING)}">Send it to myself on WhatsApp</a><button class="btn alt" data-vp="dlkey">Download</button></div></div>
       <p class="mu">You sign in with <b>+${esc(ME ? ME.login : "")}</b> and your passcode. Keep this code where only you can see it.</p>
       <label class="chk"><input type="checkbox" id="keyok"> <span>I have saved my recovery code</span></label><div class="row"><button class="btn" data-vp="keysaved">Continue</button></div>`;
     const cr = s === "create", jn = s === "join", fg = s === "forgot";
@@ -235,7 +235,7 @@
         <div class="grid">${pc !== "" ? stat(pc, "Products and services") : ""}${ec !== "" ? stat(ec, "New enquiries") : ""}${tc !== "" ? stat(tc, "Open tasks") : ""}</div>
         <div class="card"><h3>Your public page</h3><p class="mu">${b.published ? "Anyone with the link can see it." : "Review your page, then publish it when you are happy."}</p>
         <div class="row"><input readonly value="${esc(pageLink())}" aria-label="Page link"><button class="btn alt" data-act="copy" data-v="${esc(pageLink())}">Copy link</button></div>
-        <div class="row"><a class="btn alt" href="#b/${esc(b.slug)}">Preview page</a>${mgr() ? `<button class="btn" data-vp="publish">${b.published ? "Unpublish" : "Publish page"}</button>` : ""}<a class="btn alt" href="#assistant">Open zenvika AI</a></div></div>
+        <div class="row"><a class="btn alt" href="#b/${esc(b.slug)}">Preview page</a>${mgr() ? `<button class="btn" data-vp="publish">${b.published ? "Unpublish" : "Publish page"}</button>` : ""}<a class="btn alt" href="#assistant">Open quecto AI</a></div></div>
         <div class="card"><h3>Account security</h3><p class="mu">Signed in with +${esc(ME.login)}.</p>
           ${hasRec ? "" : '<p><b>You have no recovery code.</b> Create one so you can get back in if you forget your passcode.</p>'}
           <form data-vp-form="changepass" class="vf"><label for="np">Change passcode</label><input id="np" name="pass" type="password" autocomplete="new-password" minlength="8" placeholder="New passcode" required><button class="btn alt">Change passcode</button></form>
@@ -280,7 +280,7 @@
       const files = (l || []).filter(f => f.name && f.id);
       let urls = []; if (files.length) urls = await q(sb.storage.from("designs").createSignedUrls(files.map(f => `${MY.biz.id}/${f.name}`), 3600));
       return `<h2>Saved designs</h2><p class="mu">Private to your business.</p>` + (files.length ? `<div class="grid">${files.map((f, i) => `<div class="card"><img class="thumb" src="${esc(urls[i].signedUrl)}" alt="${esc(f.name)}"><p class="mu">${esc(f.name)}</p>
-        <div class="row"><a class="btn alt" href="${esc(urls[i].signedUrl)}" target="_blank" rel="noopener">Open</a><button class="btn alt" data-vp="deldesign" data-name="${esc(f.name)}">Delete</button></div></div>`).join("")}</div>` : '<p class="mu">Nothing saved yet. Create a design in zenvika AI and choose Save to my business.</p>');
+        <div class="row"><a class="btn alt" href="${esc(urls[i].signedUrl)}" target="_blank" rel="noopener">Open</a><button class="btn alt" data-vp="deldesign" data-name="${esc(f.name)}">Delete</button></div></div>`).join("")}</div>` : '<p class="mu">Nothing saved yet. Create a design in quecto AI and choose Save to my business.</p>');
     },
     profile: async () => {
       const b = MY.biz, pp = own() ? ((await q(sb.from("account_private").select("phone").eq("business_id", b.id).maybeSingle())) || {}).phone || "" : "", f = (n, l, v, extra = "") => `<div><label for="pf_${n}">${l}</label><input id="pf_${n}" name="${n}" value="${esc(v)}" ${extra}></div>`;
@@ -301,7 +301,7 @@
     team: async () => {
       const [mem, log] = await Promise.all([q(sb.from("members").select("*").eq("business_id", MY.biz.id).order("created_at")), q(sb.from("audit_log").select("action,created_at").eq("business_id", MY.biz.id).order("created_at", { ascending: false }).limit(15))]);
       const joinUrl = location.href.split("#")[0] + "#account/join";
-      const share = m => `https://wa.me/?text=${encodeURIComponent(`Join ${MY.biz.name} on zenvika. Open ${joinUrl} and enter the invitation code ${m.invite_code}`)}`;
+      const share = m => `https://wa.me/?text=${encodeURIComponent(`Join ${MY.biz.name} on quecto. Open ${joinUrl} and enter the invitation code ${m.invite_code}`)}`;
       return `<h2>Team</h2><form data-vp-form="member" class="vf card"><h3>Add a team member</h3><div class="two"><input name="name" placeholder="Their name" required maxlength="80">${dsel("role", [["staff", "Staff (only the tools you tick)"], ["manager", "Manager (everything except the team and deleting)"]], "staff")}</div>
         <div>${PERMS.map(p => `<label class="chk"><input type="checkbox" name="p_${p[0]}"> ${p[1]}</label>`).join("")}</div><button class="btn">Create invitation</button>
         <p class="mu">They join with a one-time code and choose their own passcode. Staff see only what you allow.</p></form>`
@@ -380,7 +380,7 @@
     signout: async () => { await sb.auth.signOut(); await setUser(null); location.hash = "#home"; draw(0); },
     keysaved: () => { if (!$("#keyok") || !$("#keyok").checked) return toast("Tick the box to confirm you have saved your recovery code."); PENDING = ""; goto("#d/overview"); },
     copykey: () => { try { navigator.clipboard.writeText(PENDING); toast("Copied. Now save it somewhere safe."); } catch (x) { toast("Select the code and copy it by hand."); } },
-    dlkey: () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([`zenvika recovery code${MY ? " for " + MY.biz.name : ""}\n\n${PENDING}\n\nSign in number: +${ME ? ME.login : ""}\nKeep this private. It lets you set a new passcode if you forget yours.\n`], { type: "text/plain" })); a.download = "zenvika-recovery-code.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); },
+    dlkey: () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([`quecto recovery code${MY ? " for " + MY.biz.name : ""}\n\n${PENDING}\n\nSign in number: +${ME ? ME.login : ""}\nKeep this private. It lets you set a new passcode if you forget yours.\n`], { type: "text/plain" })); a.download = "quecto-recovery-code.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); },
     newrecovery: async () => { await giveRecovery(); },
     recode: async b => { await q(sb.from("members").update({ invite_code: genCode() }).eq("id", b.dataset.id)); loadDash(); },
     publish: async () => { if (!MY.biz.published && (MY.biz.category === "Other" || !MY.biz.city)) return toast("Before publishing, add your type of business and city in Profile."); await q(sb.from("businesses").update({ published: !MY.biz.published }).eq("id", MY.biz.id)); await reloadBiz(); dirLoad(true); loadDash(); },
@@ -430,7 +430,7 @@
     } catch (x) { fail(x); if (x && !x.shown && x.message) toast(x.message); }
   });
 
-  /* ===== Hooks for zenvika AI ===== */
+  /* ===== Hooks for quecto AI ===== */
   window.vaToken = async () => { if (!sb) return ""; const { data } = await sb.auth.getSession(); return data.session ? data.session.access_token : ""; };
   window.vaSignedIn = () => !!MY;
   window.vaCanSave = () => !!MY && can("designs");

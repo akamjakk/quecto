@@ -1,6 +1,6 @@
 "use strict";
-/* zenvika AI: Create. Design. Advise. Grow.  A product of akorix.
-   Plugs into the zenvika website without rebuilding it. Nothing is stored: photos and results stay on the user's device.
+/* quecto AI: Create. Design. Advise. Grow.  A product of akorix.
+   Plugs into the quecto website without rebuilding it. Nothing is stored: photos and results stay on the user's device.
    AI wording comes from Google Gemini through the Worker (worker.js). Designs and 3D are drawn by this file, so they cost nothing. */
 (function () {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -16,7 +16,7 @@
   const filt = () => `brightness(${VT.bri}) contrast(${VT.con}) saturate(${VT.sat})`;
   const copyable = (title, text, note) => { const id = "vx" + (++uid); return `<div class="card"><h3>${esc(title)}</h3><pre class="pre" id="${id}">${esc(text)}</pre><button class="btn alt" data-act="copyblock" data-t="${id}">Copy</button>${note ? `<p class="mu">${esc(note)}</p>` : ""}</div>`; };
   const msgOf = e => e.message === "setup" ? "Gemini AI is not available right now." : e.message === "code" ? "Sign in to use Gemini AI." : e.message;
-  const gate = () => { if (aiOn() && !($("#ai_ok") && $("#ai_ok").checked)) { toast("Tick the box to confirm you understand how zenvika AI uses your text"); return false; } return true; };
+  const gate = () => { if (aiOn() && !($("#ai_ok") && $("#ai_ok").checked)) { toast("Tick the box to confirm you understand how quecto AI uses your text"); return false; } return true; };
 
   /* ===== Talking to Gemini through the Worker ===== */
   async function gem(mode, extra = {}) {
@@ -24,9 +24,9 @@
     const tok = window.vaToken ? await window.vaToken() : ""; if (!tok) throw new Error("code");
     let r;
     try { r = await fetch(AI_URL, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ mode, biz: aiBiz(), ...extra }) }); }
-    catch (x) { throw new Error("Could not reach zenvika AI. Check your connection."); }
+    catch (x) { throw new Error("Could not reach quecto AI. Check your connection."); }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.ok) { if (j.status) console.warn("zenvika AI status", j.status); throw new Error(j.error || "zenvika AI is busy. Please try again."); }
+    if (!r.ok || !j.ok) { if (j.status) console.warn("quecto AI status", j.status); throw new Error(j.error || "quecto AI is busy. Please try again."); }
     return j;
   }
 
@@ -168,7 +168,7 @@ function go(d){auto=false;document.getElementById("au").textContent="Play";tgt=M
 document.getElementById("pv").onclick=function(){go(-1)};document.getElementById("nx").onclick=function(){go(1)};
 document.getElementById("au").onclick=function(){auto=!auto;this.textContent=auto?"Pause":"Play";tgt=Math.round(ang/step)*step};
 addEventListener("resize",lay);lay();fr();`;
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body><div class="st" id="s"><div class="ring" id="r">${faces}</div></div><div class="bt"><button id="pv" aria-label="Previous">&#8249;</button><button id="au">Pause</button><button id="nx" aria-label="Next">&#8250;</button></div><p class="ft">${esc(title)} &middot; made with zenvika AI</p><script>${js}<\/script></body></html>`;
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body><div class="st" id="s"><div class="ring" id="r">${faces}</div></div><div class="bt"><button id="pv" aria-label="Previous">&#8249;</button><button id="au">Pause</button><button id="nx" aria-label="Next">&#8250;</button></div><p class="ft">${esc(title)} &middot; made with quecto AI</p><script>${js}<\/script></body></html>`;
   }
 
   /* ===== Design wording: Gemini if available, otherwise the built-in engine ===== */
@@ -246,7 +246,7 @@ addEventListener("resize",lay);lay();fr();`;
     catch (e) { setOut(`<div class="card"><p>${esc(msgOf(e))}</p></div>`); }
   }
 
-  /* ===== The zenvika AI page ===== */
+  /* ===== The quecto AI page ===== */
   const TABS = [["advise", "Advice"], ["content", "Content"], ["d2", "2D designs"], ["d3", "3D"]];
   const tabBar = () => `<div class="vt" role="tablist">${TABS.map(t => `<button role="tab" aria-selected="${VT.tab === t[0]}" data-vai="tab" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>`;
   const micBtn = id => SR ? `<button class="btn alt" data-vai="mic" data-for="${id}" aria-label="Speak">Speak</button>` : "";
@@ -261,7 +261,7 @@ addEventListener("resize",lay);lay();fr();`;
       <div class="row"><button class="btn" data-vai="content">Write it</button></div></div>`,
     d2: () => `<div class="card"><div class="two">${sel("vd_f", "Design type", Object.entries(FMT).map(([k, v]) => `<option value="${k}">${v[2]}</option>`).join(""))}
       <div><label for="vd_p">What is it for? (optional)</label><input id="vd_p" placeholder="e.g. Weekend offer: buy 2, get 1 free"></div></div>
-      <div class="two" style="margin-top:10px">${sel("vd_m", "Mood", '<option value="">Let zenvika choose</option><option value="bold">Bold</option><option value="elegant">Elegant</option><option value="friendly">Friendly</option><option value="fresh">Fresh</option><option value="warm">Warm</option>')}<div></div></div>
+      <div class="two" style="margin-top:10px">${sel("vd_m", "Mood", '<option value="">Let quecto choose</option><option value="bold">Bold</option><option value="elegant">Elegant</option><option value="friendly">Friendly</option><option value="fresh">Fresh</option><option value="warm">Warm</option>')}<div></div></div>
       <div class="row"><button class="btn" data-vai="d2">Create design</button><button class="btn alt" data-vai="brochure">A4 brochure</button></div>
       <p class="mu">Your photo is used exactly as it is. Add it under Your business.</p></div>`,
     d3: () => `<div class="card"><div class="two">${sel("v3_k", "3D style", '<option value="prism">Product showcase (turning box)</option><option value="ring">Interactive catalogue (turning ring)</option>')}
@@ -270,7 +270,7 @@ addEventListener("resize",lay);lay();fr();`;
       <p class="mu">Drag the card to turn it. Download it as a web page to share.</p></div>`
   };
   const panel = () => P[VT.tab]();
-  V.assistant = () => `<div class="noprint"><h1>zenvika AI</h1>
+  V.assistant = () => `<div class="noprint"><h1>quecto AI</h1>
     <p class="lead">Create. Design. Advise. Grow. Get advice, write content, design posters and brochures, and build 3D showcases for your business.</p>
     <details class="card" open><summary><b>Your business</b></summary>
     <div class="two" style="margin-top:10px"><div><label for="ai_pick">Choose a listed business (optional)</label><select id="ai_pick">${opts(BIZ)}</select></div>${fld("ai_name", "Business name", "e.g. a$k Fresh Bakery")}</div>
@@ -308,7 +308,7 @@ addEventListener("resize",lay);lay();fr();`;
   document.addEventListener("change", e => { if (e.target.id === "vp") loadPhoto(e.target.files[0]); if (e.target.id === "ai_ok") VT.ok = e.target.checked; });
   document.addEventListener("keydown", e => { if (e.target.id === "vq" && e.key === "Enter") { e.preventDefault(); ask(); } });
 
-  /* ===== Styles for the zenvika AI page ===== */
+  /* ===== Styles for the quecto AI page ===== */
   const st = document.createElement("style");
   st.textContent = `.vt{display:flex;gap:6px;overflow-x:auto;margin:16px 0 10px;scrollbar-width:none}.vt::-webkit-scrollbar{display:none}
 .vt button{white-space:nowrap;border:1.5px solid var(--fln);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 16px;font:inherit;cursor:pointer}
@@ -319,7 +319,7 @@ details>summary{cursor:pointer}input[type=range]{padding:0}
   document.head.appendChild(st);
 
   /* Rename the tab and show the new page if it is already open */
-  MAIN.forEach(m => { if (m[0] === "assistant") m[1] = "zenvika AI"; });
+  MAIN.forEach(m => { if (m[0] === "assistant") m[1] = "quecto AI"; });
   window.vaiGem = gem; window.vaiOn = aiOn;
   if (route()[0] === "assistant") draw(0);
 })();

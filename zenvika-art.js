@@ -1,5 +1,5 @@
 "use strict";
-/* zenvika imagery. Every picture slot tries a real photo first and falls back to generated artwork,
+/* quecto imagery. Every picture slot tries a real photo first and falls back to generated artwork,
    so each page looks finished before any photos are added. Put photos in the images folder using the names in README.txt. */
 (function () {
   const PALS = { food: ["#f97316", "#dc2626"], beauty: ["#ec4899", "#7c3aed"], fashion: ["#6366f1", "#0ea5e9"], tech: ["#0891b2", "#2563eb"], gen: ["#2563eb", "#7c3aed"] };
