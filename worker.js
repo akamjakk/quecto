@@ -1,6 +1,6 @@
-// quecto AI helper: paste into a Cloudflare Worker (free plan). It keeps your Gemini API key secret
+// Quecto AI helper: paste into a Cloudflare Worker (free plan). It keeps your Gemini API key secret
 // and calls Google's Gemini API (free tier). Nothing is stored. If the free limit is reached, the
-// quecto website falls back to its built-in tools.
+// Quecto website falls back to its built-in tools.
 //
 // Variables to add in Cloudflare (Worker > Settings > Variables and Secrets):
 //   GEMINI_API_KEY  (secret)  from Google AI Studio
@@ -46,7 +46,7 @@ export default {
     try { body = await request.json(); } catch { return out({ ok: false, error: "Something went wrong." }, 400, cors); }
     const auth = request.headers.get("Authorization") || "";
     if (!/^Bearer\s+\S+/.test(auth) || !env.SUPABASE_URL || !env.SUPABASE_KEY) return out({ ok: false, error: "Please sign in to use Gemini AI." }, 401, cors);
-    if (!env.GEMINI_API_KEY) return out({ ok: false, error: "quecto AI is not set up yet." }, 500, cors);
+    if (!env.GEMINI_API_KEY) return out({ ok: false, error: "Quecto AI is not set up yet." }, 500, cors);
 
     const mode = SYS[body.mode] ? body.mode : (body.mode === "advise" ? "chat" : "");
     const b = body.biz || {};
@@ -82,11 +82,11 @@ export default {
     try {
       const rq = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/ai_take`, { method: "POST", headers: { "content-type": "application/json", apikey: env.SUPABASE_KEY, authorization: auth }, body: JSON.stringify({ lim }) });
       if (rq.status === 401) return out({ ok: false, error: "Please sign in again to use Gemini AI." }, 401, cors);
-      if (!rq.ok) return out({ ok: false, error: "quecto AI is busy. Please try again." }, 502, cors);
+      if (!rq.ok) return out({ ok: false, error: "Quecto AI is busy. Please try again." }, 502, cors);
       if ((await rq.json()) !== true) return out({ ok: false, error: "You have used today's Gemini AI allowance, or your account has no business yet. The built-in tools still work.", status: 429 }, 429, cors);
-    } catch { return out({ ok: false, error: "quecto AI is busy. Please try again." }, 502, cors); }
+    } catch { return out({ ok: false, error: "Quecto AI is busy. Please try again." }, 502, cors); }
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 28000);
-    const busy = () => out({ ok: false, error: "quecto AI is busy. Please try again." }, 502, cors);
+    const busy = () => out({ ok: false, error: "Quecto AI is busy. Please try again." }, 502, cors);
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
         method: "POST", signal: ctl.signal,
@@ -94,8 +94,8 @@ export default {
         body: JSON.stringify({ systemInstruction: { parts: [{ text: SYS[mode] }] }, contents: [...hist, { role: "user", parts }], generationConfig: gen })
       });
       const j = await r.json().catch(() => ({}));
-      if (r.status === 429) return out({ ok: false, error: "quecto AI has reached its free limit for now. Please try again later.", status: 429 }, 429, cors);
-      if (!r.ok) return out({ ok: false, error: "quecto AI is busy. Please try again.", status: r.status }, 502, cors);
+      if (r.status === 429) return out({ ok: false, error: "Quecto AI has reached its free limit for now. Please try again later.", status: 429 }, 429, cors);
+      if (!r.ok) return out({ ok: false, error: "Quecto AI is busy. Please try again.", status: r.status }, 502, cors);
       if (j.promptFeedback && j.promptFeedback.blockReason) return out({ ok: false, error: "That request was blocked. Please rephrase it." }, 400, cors);
       const reply = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || "").join("").trim();
       if (!reply) return busy();

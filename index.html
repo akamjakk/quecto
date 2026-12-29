@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>quecto: Build. Market. Grow.</title>
+<title>Quecto: Build. Market. Grow.</title>
 <meta name="description" content="Find local businesses with their phone numbers and locations, and get free marketing tools.">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -89,19 +89,18 @@ main.r{animation:r .22s ease-out}main.l{animation:l .22s ease-out}
 </style>
 </head>
 <body>
-<div id="splash" role="status" aria-label="Loading quecto"><div class="sp"><span class="logo">quecto</span><div class="spin"></div></div></div>
+<div id="splash" role="status" aria-label="Loading Quecto"><div class="sp"><span class="logo">Quecto</span><div class="spin"></div></div></div>
 <header class="top">
   <button id="menubtn" class="menubtn" data-act="menu" aria-label="Menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
-  <a class="logo" href="#home"><img src="favicon.svg" alt="" width="28" height="28"> quecto</a>
+  <a class="logo" href="#home"><img src="favicon.svg" alt="" width="28" height="28"> Quecto</a>
   <nav id="main" class="tabs" aria-label="Main"></nav>
 </header>
 <nav id="menu" class="menu" aria-label="Menu" hidden></nav>
 <nav id="sub" class="tabs sub" aria-label="Sections" hidden></nav>
 <main id="view"></main>
-<footer><b>quecto</b> &middot; Build. Market. Grow.<br>&copy; <span id="yr"></span> quecto. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a> &middot; A product of akorix</footer>
+<footer><b>Quecto</b> &middot; Build. Market. Grow.<br>&copy; <span id="yr"></span> Quecto. All rights reserved. &middot; <a href="privacy.html">Privacy Policy</a> &middot; A product of a$kcompany</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
-<script src="businesses.js"></script>
 <script>
 "use strict";
 /* ===== Helpers ===== */
@@ -132,7 +131,7 @@ const link = id => location.href.split("#")[0] + "#b/" + id;
 const uniq = k => [...new Set(BIZ.map(b => b[k]).filter(Boolean))].sort();
 const dl = (id, arr) => `<datalist id="${id}">${arr.map(x => `<option value="${esc(x)}">`).join("")}</datalist>`;
 const F = { type: "", country: "", feat: false, areas: [] };   // visitor choices stay in memory only
-const MAIN = [["home", "Home"], ["discover", "Find businesses"], ["list", "List your business"], ["promote", "Get found free"], ["assistant", "quecto AI"], ["privacy", "Privacy"]];
+const MAIN = [["home", "Home"], ["discover", "Find businesses"], ["list", "List your business"], ["promote", "Get found free"], ["assistant", "Quecto AI"], ["privacy", "Privacy"]];
 const FLOW = [["home"], ["discover"], ["list"], ["promote"], ["assistant"], ["privacy", "visitors"], ["privacy", "owners"]];
 const opts = a => `<option value="">Choose…</option>` + a.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");
 const fld = (id, label, ph, extra = "") => `<div><label for="${id}">${label}</label><input id="${id}" placeholder="${ph}" ${extra}></div>`;
@@ -159,13 +158,13 @@ discover: () => `<h1>Find businesses</h1><p class="lead">Tell us what you need a
   <label for="area" style="margin-top:12px">Your locations (add as many as you like)</label>
   <div class="row" style="margin-top:0"><input id="area" placeholder="Type an area or town, e.g. Ntinda"><button class="btn" data-act="addarea">Add</button></div>
   <div class="row" id="chips">${chips()}</div>
-  <label class="chk" style="margin-top:14px"><input type="checkbox" data-f="feat"${F.feat ? " checked" : ""}> Show sponsored offers that match my business type and locations</label>
+  <label class="chk" style="margin-top:14px"><input type="checkbox" data-f="feat"${F.feat ? " checked" : ""}> Show offers that match my business type and locations</label>
   </div><div id="res"></div>`,
 
 b: id => {
   const x = byId(id);
   if (!x) return `<h1>Business not found</h1><p class="mu">This listing may have been removed.</p><a class="btn" href="#discover">Find businesses</a>`;
-  const wa = digits(x.whatsapp), where = locText(x), fix = reach("Hello quecto, please update or remove the listing for " + x.name + ".", "Update or remove a listing");
+  const wa = digits(x.whatsapp), where = locText(x), fix = reach("Hello Quecto, please update or remove the listing for " + x.name + ".", "Update or remove a listing");
   return `<section class="hero"><h1>${esc(x.name)}</h1><p class="lead">${esc(x.about)}</p><p><span class="pill">${esc(x.type)}</span></p>
     ${where ? `<p class="mu">Location: ${esc(where)}</p>` : ""}${x.hours ? `<p class="mu">Open: ${esc(x.hours)}</p>` : ""}
     <div class="row">${x.phone ? `<a class="btn" href="${esc(telOf(x.phone))}">Call ${esc(x.phone)}</a>` : ""}
@@ -178,9 +177,9 @@ b: id => {
 },
 
 list: () => {
-  const msg = `Hello quecto, I would like my business listed.\n\nBusiness name:\nType of business:\nCountry, city and area:\nStreet address or landmark:\nPhone number (with country code):\nWhatsApp number (optional):\nOpening hours (optional):\nProducts and prices (optional):\n\nI confirm I am allowed to list this business, and I agree to these details being shown publicly on quecto.`;
+  const msg = `Hello Quecto, I would like my business listed.\n\nBusiness name:\nType of business:\nCountry, city and area:\nStreet address or landmark:\nPhone number (with country code):\nWhatsApp number (optional):\nOpening hours (optional):\nProducts and prices (optional):\n\nI confirm I am allowed to list this business, and I agree to these details being shown publicly on Quecto.`;
   const btns = (CW ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${CW}?text=${encodeURIComponent(msg)}">Send details on WhatsApp</a>` : "")
-    + (CE ? `<a class="btn alt" href="mailto:${esc(CE)}?subject=${encodeURIComponent("List my business on quecto")}&body=${encodeURIComponent(msg)}">Send details by email</a>` : "");
+    + (CE ? `<a class="btn alt" href="mailto:${esc(CE)}?subject=${encodeURIComponent("List my business on Quecto")}&body=${encodeURIComponent(msg)}">Send details by email</a>` : "");
   return `<h1>List your business</h1><p class="lead">Get found by people searching for what you sell, near where they are.</p>
   <div class="grid"><div class="card"><h3>1. Send your details</h3><p class="mu">Business name, type, location, phone number, and products if you like.</p></div>
   <div class="card"><h3>2. You say yes</h3><p class="mu">We only list a business with the owner's permission.</p></div>
@@ -199,11 +198,11 @@ promote: () => `<h1>Get found free</h1><p class="lead">Free ways to get more cus
   <li>On a computer, go to <b>business.google.com/add</b> and choose <b>Add your business</b>. If your shop already shows on Google Maps, search for it and choose <b>Claim this business</b>.</li>
   <li>Enter your name, type of business, address (or the areas you serve) and phone number.</li>
   <li>Choose a <b>verification</b> option. Google shows the ones available for you.</li>
-  <li>Add your opening hours, photos and the description above. Put your quecto page link as your website.</li>
+  <li>Add your opening hours, photos and the description above. Put your Quecto page link as your website.</li>
   <li>Ask happy customers for a review, and reply to every review politely.</li></ol>
   <h2>2. Set up WhatsApp Business (free app)</h2><p class="mu">Install the WhatsApp Business app, add your profile and a product catalogue, and switch on the greeting and away messages above.</p>
-  <h2>3. Keep your details the same everywhere</h2><p class="mu">Use the same name, phone number and address on Google, WhatsApp, social media and quecto.</p>
-  <h2>4. Share your quecto page</h2><p class="mu">Post your link on your WhatsApp status and social pages, and print it as a QR code for your shop window using any free QR code generator. Only post in groups where it is allowed.</p>`,
+  <h2>3. Keep your details the same everywhere</h2><p class="mu">Use the same name, phone number and address on Google, WhatsApp, social media and Quecto.</p>
+  <h2>4. Share your Quecto page</h2><p class="mu">Post your link on your WhatsApp status and social pages, and print it as a QR code for your shop window using any free QR code generator. Only post in groups where it is allowed.</p>`,
 
 assistant: () => `<div class="noprint"><h1>AI assistant</h1>
   <p class="lead">Make a brochure, get a 30-day marketing plan, or ask for advice. Everything here is free.${AI_URL ? "" : " Smart built-in tools are on, and optional free AI can be added later."}</p>
@@ -226,13 +225,13 @@ privacy: s => s === "owners"
   <div class="card"><h3>What the public sees</h3><p class="mu">Nothing until you publish. After that: your business name, type, description, area, and only the contact details you chose to fill in (phone, WhatsApp, street address, hours), plus your logo and visible products. Leave a field empty to keep it private.</p></div>
   <div class="card"><h3>Your records are separate</h3><p class="mu">Each business can only see its own records. Your team sees only the tools you allow, and important changes to your team and page are logged for you.</p></div>
   <div class="card"><h3>Visitor enquiries</h3><p class="mu">Visitors can send an enquiry without an account. Their name and contact details are optional. Use them only to answer the enquiry, and follow the data protection laws that apply where you operate.</p></div>
-  <div class="card"><h3>quecto AI</h3><p class="mu">The brochure, design and advice tools run on your device and send nothing anywhere. Your product photo stays on your device unless you save a design to your business or choose AI photo tips. If Gemini AI is on and you use it, what you type (and a photo, if you choose AI photo tips) is sent through our server to Google's Gemini AI. On the free plan Google may use it to improve its products. We do not store it. Please do not include personal details about customers or other people. Nothing is published, sent or paid for without your approval.</p></div>
+  <div class="card"><h3>Quecto AI</h3><p class="mu">The brochure, design and advice tools run on your device and send nothing anywhere. Your product photo stays on your device unless you save a design to your business or choose AI photo tips. If Gemini AI is on and you use it, what you type (and a photo, if you choose AI photo tips) is sent through our server to Google's Gemini AI. On the free plan Google may use it to improve its products. We do not store it. Please do not include personal details about customers or other people. Nothing is published, sent or paid for without your approval.</p></div>
   <div class="card"><h3>Deleting your data</h3><p class="mu">You can delete products, enquiries, tasks, sales and team members at any time, and delete your whole business and all its data from your Profile. To delete your sign-in account too, contact us.</p></div>
   <p class="mu"><a href="privacy.html">Read the full privacy policy</a></p>`
- : `<h1>Privacy for visitors</h1><p class="lead">You can use quecto without giving us anything.</p>
+ : `<h1>Privacy for visitors</h1><p class="lead">You can use Quecto without giving us anything.</p>
   <div class="card"><h3>No account needed</h3><p class="mu">You can search and read business pages without signing up or giving your name.</p></div>
   <div class="card"><h3>What you type stays with you</h3><p class="mu">The business type, country and locations you enter are used only in your own browser to filter the list. They are not sent to us or to businesses, and they are forgotten when you close the page.</p></div>
-  <div class="card"><h3>Sponsored offers are optional</h3><p class="mu">They are off until you turn them on, always labelled "Sponsored", and matched only to what you entered.</p></div>
+  <div class="card"><h3>Offers are optional</h3><p class="mu">They are off until you turn them on, and matched only to what you entered.</p></div>
   <div class="card"><h3>Sending an enquiry</h3><p class="mu">Your message goes to that business only. Your name and contact details are optional: share them only if you want a reply. The business will see whatever you type.</p></div>
   <div class="card"><h3>Contacting a business</h3><p class="mu">When you tap Call, WhatsApp or Get directions, your phone opens that app or website. Their own privacy rules apply from then on.</p></div>
   <div class="card"><h3>Standard technical records</h3><p class="mu">Like any website, our hosting provider may record technical details such as your IP address when you visit, for security and reliability.</p></div>
@@ -250,10 +249,10 @@ function res() {
   const seen = new Set(near.map(b => b.id)), wide = BIZ.filter(b => typeOk(b) && cnOk(b) && !seen.has(b.id));
   let ads = "", note = "";
   if (F.feat) {
-    if (!t || !hasA) note = '<p class="mu">Enter a business type and add at least one location to see sponsored offers.</p>';
+    if (!t || !hasA) note = '<p class="mu">Enter a business type and add at least one location to see offers.</p>';
     else {
       const hits = BIZ.filter(b => offerOn(b) && typeOk(b) && cnOk(b) && hit(b.offer.areas || []));
-      if (hits.length) ads = `<h2>Sponsored offers for you</h2><div class="grid">${hits.map(b => `<div class="card spons"><span class="pill ad">Sponsored</span><h3>${esc(b.offer.text)}</h3><p class="mu">${esc(b.name)}</p><a class="btn" href="#b/${esc(b.id)}">View business</a></div>`).join("")}</div>`;
+      if (hits.length) ads = `<h2>Offers for you</h2><div class="grid">${hits.map(b => `<div class="card spons"><span class="pill ad">Offer</span><h3>${esc(b.offer.text)}</h3><p class="mu">${esc(b.name)}</p><a class="btn" href="#b/${esc(b.id)}">View business</a></div>`).join("")}</div>`;
     }
   }
   const label = t ? esc(F.type) : "businesses", place = cn ? esc(F.country) : "all countries";
@@ -315,7 +314,7 @@ function brochureHtml(c, b, n) {
   const lay = pick(["a", "b", "c", "d"]), font = pick(FONTS), dc = pick(DECOR);
   const sel = byId(val("ai_pick")), offers = offersOf(b);
   const price = x => /^[\d,\s]+$/.test(x) ? money(x.replace(/[^\d]/g, "")) : x;
-  const contact = [b.area && `Location: ${esc(b.area)}`, b.phone && `Call or WhatsApp: ${esc(b.phone)}`, b.hours && `Open: ${esc(b.hours)}`, sel && `Find us on quecto: ${esc(link(sel.id))}`].filter(Boolean);
+  const contact = [b.area && `Location: ${esc(b.area)}`, b.phone && `Call or WhatsApp: ${esc(b.phone)}`, b.hours && `Open: ${esc(b.hours)}`, sel && `Find us on Quecto: ${esc(link(sel.id))}`].filter(Boolean);
   return `<div class="sheet lay-${lay}" style="--p:${pal[0]};--a:${pal[1]};--s:${pal[2]};--f:${font};--d:${dc[0]};--ds:${dc[1]}">
   <div class="bh"><h1>${esc(c.headline)}</h1><p>${esc(c.tagline)}</p></div>
   <div class="bm"><h2>About us</h2><p>${esc(c.about)}</p>
@@ -330,7 +329,7 @@ const PLAY = [
   [/price|pricing|charge|expens|cheap|profit|margin/, "Setting your prices", ["Write down what each item costs you: materials, transport, your time.", "Add a profit you can live on. Selling cheaper than costs is the fastest way to close.", "Compare 3 nearby sellers, then decide: match, beat on quality, or charge more for something clearly better.", "Offer a small, medium and large option so customers can choose."], "profit left per item, not just sales"],
   [/offer|promo|discount|advert|ads|market/, "Offers and promotion", ["Make the offer simple: buy 2, get 1 free works better than a complicated percentage.", "Give it a short end date, about a week, so people act.", "Tell past customers one by one on WhatsApp, then post it on your status.", "Never give away more than your profit allows. Test it for one week first."], "how many people mention the offer"],
   [/whatsapp|facebook|instagram|tiktok|social|post/, "WhatsApp and social media", ["Switch to WhatsApp Business and set a greeting, an away message and a catalogue.", "Post real photos of your work and prices three times a week.", "Reply within the hour. Fast replies win sales.", "Use the same name, photo and phone number everywhere."], "new chats started each week"],
-  [/google|maps|review|rating|found|online|website|search/, "Being found on Google", ["Claim your free Google Business Profile.", "Add your hours, phone number, photos and a clear description.", "Ask 5 happy customers for a review, and reply to each review politely.", "Put your quecto link as your website."], "calls, direction requests and new reviews"],
+  [/google|maps|review|rating|found|online|website|search/, "Being found on Google", ["Claim your free Google Business Profile.", "Add your hours, phone number, photos and a clear description.", "Ask 5 happy customers for a review, and reply to each review politely.", "Put your Quecto link as your website."], "calls, direction requests and new reviews"],
   [/regular|loyal|return|repeat|service|complaint|retain/, "Keeping customers", ["Thank every customer by name when you can.", "Fix complaints fast and say sorry first. A solved problem often creates a loyal customer.", "Keep a simple list of regulars and message them about new items.", "Give a small reward for the 5th purchase."], "how many customers come back within a month"],
   [/cash|money|record|book|expense|loan|saving|budget/, "Cash and records", ["Write every sale and every expense in a notebook, every day.", "Keep business money apart from personal money, even if it is two separate mobile money wallets.", "Pay yourself a fixed amount each week.", "Set aside a little each week for slow days and restocking."], "weekly profit: sales minus costs"],
   [/compet|rival|different|stand out|brand|logo/, "Standing out", ["Choose one thing you do better than others, such as speed, freshness, quality or friendliness.", "Say it in one short line and use it everywhere.", "Ask customers why they chose you and repeat their words.", "Keep your sign, name and colours the same every time."], "how many new customers say they chose you for that reason"]
@@ -385,7 +384,7 @@ async function runAI(kind, btn) {
     if (kind === "brochure") {
       DESIGN = 0; LASTB = b; LASTC = engineCopy(b, 0);
       if (window.vaiOn && window.vaiOn()) {
-        try { const j = await aiCall({ mode: "brochure", biz: b }); const o = j.copy || {}; ["headline", "tagline", "about", "cta"].forEach(k => { if (o[k]) LASTC[k] = o[k]; }); if (Array.isArray(o.why) && o.why.length >= 3) LASTC.why = o.why.slice(0, 3); note = "Wording written with free AI. Design made by quecto."; }
+        try { const j = await aiCall({ mode: "brochure", biz: b }); const o = j.copy || {}; ["headline", "tagline", "about", "cta"].forEach(k => { if (o[k]) LASTC[k] = o[k]; }); if (Array.isArray(o.why) && o.why.length >= 3) LASTC.why = o.why.slice(0, 3); note = "Wording written with free AI. Design made by Quecto."; }
         catch (e) { note = (e.message === "off" ? note : "AI is unavailable right now, so the standard version was used."); }
       }
       draw_brochure(note);
@@ -466,7 +465,7 @@ document.addEventListener("keydown", e => {
 let cur = -1;
 addEventListener("hashchange", () => { const n = idx(route()), d = n < 0 || cur < 0 ? 0 : Math.sign(n - cur); cur = n; closeMenu(); draw(d); scrollTo(0, 0); });
 let sx = null, sy = 0, skip = false;
-document.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; skip = !!e.target.closest("input,select,textarea,.tabs,.menu,.sheet"); }, { passive: true });
+document.addEventListener("touchstart", e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; skip = !!e.target.closest("input,select,textarea,.tabs,.menu,.sheet,.strip,.gal,.dsg,.stp"); }, { passive: true });
 document.addEventListener("touchend", e => { if (skip || sx === null) return; const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy)) go(dx < 0 ? 1 : -1); }, { passive: true });
 
 /* ===== Start ===== */
@@ -476,8 +475,9 @@ const hideSplash = () => { if (!splash || !splash.parentNode) return; splash.cla
 cur = idx(route()); draw(0); setTimeout(hideSplash, 900);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="quecto-app.js"></script>
-<script src="quecto-ai.js"></script>
-<script src="quecto-art.js"></script>
+<script src="Quecto-app.js"></script>
+<script src="Quecto-ai.js"></script>
+<script src="Quecto-studio.js"></script>
+<script src="Quecto-art.js"></script>
 </body>
 </html>
