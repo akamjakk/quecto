@@ -1,8 +1,8 @@
 "use strict";
 // Your contact details (shown on "Create your business" and on wrong-details links).
 // WhatsApp: country code then number, digits only, e.g. 256700000000
-var CONTACT_WHATSAPP = "25676130333";
-var CONTACT_EMAIL = "a2026king@gmail.com";
+var CONTACT_WHATSAPP = "256761306333";
+var CONTACT_EMAIL = "akorixtech@gmail.com";
 // Your Supabase connection (Project Settings > API Keys). Use the PUBLISHABLE (anon) key. Never the secret/service_role key.
 var SUPABASE_URL = "https://nnsxmwvftyhxdduylngv.supabase.co";
 var SUPABASE_KEY = "sb_publishable_W3ImTKWRYk_GVzT8SU1y5A_V83rIVK2";
